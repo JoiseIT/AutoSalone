@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Мои заявки{% endblock %}
+
+{% block content %}
+<h2>Мои заявки</h2>
+
+<ul>
+    {% for order in orders %}
+<li style="display: flex; gap: 20px; align-items: center;">
+
+    {% if order.car.image %}
+        <img src="{{ order.car.image.url }}" width="120" alt="Фото авто">
+    {% endif %}
+
+    <div>
+        <b>{{ order.car.brand }} {{ order.car.model }}</b><br>
+        Год: {{ order.car.year }}<br>
+        Статус: {{ order.get_status_display }}<br>
+        Дата: {{ order.created_at|date:"d.m.Y H:i" }}
+    </div>
+
+</li>
+{% empty %}
+<li>Заявок нет</li>
+{% endfor %}
+
+</ul>
+{% endblock %}
