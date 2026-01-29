@@ -57,3 +57,119 @@ button, a.button {
 button:hover, a.button:hover {
     background: #0056b3;
 }
+
+.car-card {
+    display: flex;
+    gap: 40px;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 1000px;
+}
+
+.car-image img {
+    width: 450px;
+    height: auto;
+    border-radius: 10px;
+    background: #eee;
+}
+
+.car-info {
+    flex: 1;
+}
+
+.car-price {
+    font-size: 26px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.car-specs {
+    padding: 0;
+    list-style: none;
+}
+
+.car-specs li {
+    margin-bottom: 8px;
+}
+
+.available {
+    color: green;
+    font-weight: bold;
+}
+
+.not-available {
+    color: red;
+    font-weight: bold;
+}
+
+.car-description {
+    margin: 20px 0;
+    line-height: 1.5;
+}
+
+.gallery {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.gallery img {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+    cursor: pointer;
+    border-radius: 5px;
+    border: 2px solid transparent;
+}
+
+.gallery img:hover {
+    border-color: #007bff;
+}
+
+.car-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.car-item {
+    background: white;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.car-item h3 {
+    font-size: 16px;
+    margin: 8px 0 4px;
+}
+
+.car-item p {
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+.car-item img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+@media (max-width: 1000px) {
+    .car-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .car-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+main {
+    padding: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
