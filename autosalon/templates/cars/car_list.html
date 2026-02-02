@@ -3,6 +3,26 @@
 {% block content %}
 <h2>Автомобили</h2>
 
+<form method="get" style="margin-bottom: 20px;">
+    <label>Сортировать по:</label>
+
+    <select name="sort" onchange="this.form.submit()">
+        <option value="">— без сортировки —</option>
+        <option value="brand" {% if current_sort == 'brand' %}selected{% endif %}>
+            Производителю
+        </option>
+        <option value="model" {% if current_sort == 'model' %}selected{% endif %}>
+            Модели
+        </option>
+        <option value="year" {% if current_sort == 'year' %}selected{% endif %}>
+            Году выпуска
+        </option>
+        <option value="price" {% if current_sort == 'price' %}selected{% endif %}>
+            Цене
+        </option>
+    </select>
+</form>
+
 <div class="car-grid">
 {% for car in cars %}
     <div class="car-item">

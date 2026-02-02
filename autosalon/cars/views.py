@@ -6,7 +6,23 @@ from .models import Favorite
 
 def car_list(request):
     cars = Car.objects.filter(is_available=True)
-    return render(request, 'cars/car_list.html', {'cars': cars})
+
+    sort = request.GET.get('sort')
+
+    if sort == 'brand':
+        cars = cars.order_by('brand__name')
+    elif sort == 'model':
+        cars = cars.order_by('model')
+    elif sort == 'year':
+        cars = cars.order_by('-year')
+    elif sort == 'price':
+        cars = cars.order_by('price')
+
+    context = {
+        'cars': cars,
+        'current_sort': sort
+    }
+    return render(request, 'cars/car_list.html', context)
 
 
 def car_detail(request, pk):
