@@ -173,3 +173,13 @@ main {
     max-width: 1200px;
     margin: 0 auto;
 }
+
+.sort-bar {
+    margin-bottom: 20px;
+}
+
+.sort-bar select {
+    padding: 6px 10px;
+    border-radius: 5px;
+}
+

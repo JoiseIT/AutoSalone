@@ -12,5 +12,21 @@ class CarImageInline(admin.TabularInline):
 
 @admin.register(Car)
 class CarAdmin(admin.ModelAdmin):
-    list_display = ('brand', 'model', 'year', 'price', 'is_available')
-    inlines = [CarImageInline]
+    list_display = (
+        'brand',
+        'model',
+        'year',
+        'price',
+        'transmission',
+        'engine_type',
+        'mileage',
+        'is_available'
+    )
+
+    list_filter = (
+        'brand',
+        'transmission',
+        'engine_type',
+        'year'
+    )
+

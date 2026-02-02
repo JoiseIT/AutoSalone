@@ -34,6 +34,13 @@
             </li>
         </ul>
 
+        <ul class="car-specs">
+            <li>Коробка: {{ car.get_transmission_display }}</li>
+            <li>Двигатель: {{ car.get_engine_type_display }}</li>
+            <li>Пробег: {{ car.mileage }} км</li>
+            <li>Год выпуска: {{ car.year }}</li>
+        </ul>
+
         <p class="car-description">
             {{ car.description }}
         </p>
