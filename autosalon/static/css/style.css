@@ -185,3 +185,22 @@ main {
     border-radius: 5px;
 }
 
+.filter-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.filter-bar input,
+.filter-bar select {
+    padding: 8px 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.filter-bar button {
+    padding: 8px 15px;
+    margin: 0px;
+}
+
+

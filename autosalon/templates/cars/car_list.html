@@ -3,24 +3,50 @@
 {% block content %}
 <h2>Автомобили</h2>
 
-<form method="get" class="sort-bar">
-    <label>Сортировать по:</label>
+<form method="get" class="filter-bar">
 
-    <select name="sort" onchange="this.form.submit()">
-        <option value="">— без сортировки —</option>
-        <option value="brand" {% if current_sort == 'brand' %}selected{% endif %}>
-            Производителю
+    <input
+        type="text"
+        name="q"
+        placeholder="Поиск по бренду или модели"
+        value="{{ query|default:'' }}"
+        style="width: 180px;"
+    >
+
+    <select name="sort">
+        <option value="">— сортировка —</option>
+
+        <option value="brand_asc" {% if current_sort == 'brand_asc' %}selected{% endif %}>
+            Производитель (А–Я)
         </option>
-        <option value="model" {% if current_sort == 'model' %}selected{% endif %}>
-            Модели
+        <option value="brand_desc" {% if current_sort == 'brand_desc' %}selected{% endif %}>
+            Производитель (Я–А)
         </option>
-        <option value="year" {% if current_sort == 'year' %}selected{% endif %}>
-            Году выпуска
+
+        <option value="model_asc" {% if current_sort == 'model_asc' %}selected{% endif %}>
+            Модель (А–Я)
         </option>
-        <option value="price" {% if current_sort == 'price' %}selected{% endif %}>
-            Цене
+        <option value="model_desc" {% if current_sort == 'model_desc' %}selected{% endif %}>
+            Модель (Я–А)
+        </option>
+
+        <option value="year_desc" {% if current_sort == 'year_desc' %}selected{% endif %}>
+            Сначала новые
+        </option>
+        <option value="year_asc" {% if current_sort == 'year_asc' %}selected{% endif %}>
+            Сначала старые
+        </option>
+
+        <option value="price_asc" {% if current_sort == 'price_asc' %}selected{% endif %}>
+            Цена ↑
+        </option>
+        <option value="price_desc" {% if current_sort == 'price_desc' %}selected{% endif %}>
+            Цена ↓
         </option>
     </select>
+
+    <button type="submit">Применить</button>
+
 </form>
 
 <div class="car-grid">
