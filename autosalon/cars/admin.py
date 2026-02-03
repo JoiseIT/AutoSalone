@@ -30,3 +30,4 @@ class CarAdmin(admin.ModelAdmin):
         'year'
     )
 
+    inlines = [CarImageInline]
