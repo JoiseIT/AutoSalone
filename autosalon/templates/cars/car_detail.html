@@ -11,6 +11,7 @@
             <img src="{{ car.image.url }}" id="main-image">
         {% endif %}
 
+
         <div class="gallery">
             {% for img in car.images.all %}
                 <img src="{{ img.image.url }}" onclick="document.getElementById('main-image').src=this.src">

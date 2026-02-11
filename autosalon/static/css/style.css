@@ -136,10 +136,16 @@ button:hover, a.button:hover {
 }
 
 .car-item {
+    display: block;   /* важно */
     background: white;
     padding: 12px;
     border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+    transition: 0.2s;
 }
+
+
 
 .car-item h3 {
     font-size: 16px;
